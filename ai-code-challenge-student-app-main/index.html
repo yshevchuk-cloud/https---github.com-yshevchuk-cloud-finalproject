@@ -1,39 +1,88 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Превента — платформа превентивної медицини для лікарів</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Мій навчальний вебпроєкт">
+  <title>Мій вебпроєкт</title>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<header id="hd"><div class="wrap">
-  <a class="logo" href="#/" aria-label="Превента — на головну"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs>
-<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#9fc9ff" stop-opacity=".25"/><stop offset="1" stop-color="#bfe0ff"/></linearGradient>
-<radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4aa3ff"/><stop offset=".55" stop-color="#1f6fd0" stop-opacity=".8"/><stop offset="1" stop-color="#0a1d38" stop-opacity="0"/></radialGradient>
-<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="84"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#a9d2ff"/></linearGradient>
-<clipPath id="lc"><rect x="3" y="3" width="94" height="94" rx="27"/></clipPath>
-<filter id="lbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
-<rect x="3" y="3" width="94" height="94" rx="27" fill="#070b12"/>
-<g clip-path="url(#lc)"><ellipse class="gw" cx="50" cy="98" rx="52" ry="26" fill="url(#lg)" filter="url(#lbl)"/></g>
-<rect x="3.6" y="3.6" width="92.8" height="92.8" rx="26.4" fill="none" stroke="url(#lb)" stroke-width="1.2"/>
-<g fill="url(#lf)"><path d="M23 42H77C77 56 66 64 50 64C34 64 23 56 23 42Z"/><path d="M46.5 63H53.5V77H46.5Z"/><path d="M35 82C37 77.5 43 76.5 50 76.5C57 76.5 63 77.5 65 82Z"/><path d="M50.5 13.5C55.5 11 62 13.5 63 18.5C60 19.6 57 19.4 54.5 21.5C52 19 50 16.5 50.5 13.5Z"/></g>
-<g fill="none" stroke="url(#lf)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M58 43C58 31 41 33 41 24C41 17.5 48 14.5 54 18"/><path d="M57 58C68 62 66 70.5 51 71.5C37 72.5 38 78 49 78.5" stroke-width="3.6"/></g>
-<circle cx="57.6" cy="16.2" r="1" fill="#0a1d38"/></svg></a>
-  <nav aria-label="Основна навігація">
-    <a href="#/materials">Матеріали</a><a href="#/lectures">Лекції</a><a href="#/experts">Експерти</a><a href="#/materials/plans">Підписки</a>
-  </nav>
-  <div id="hs"></div>
-</div><i class="sp" id="sp"></i></header>
 
-<main id="app"></main>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Превента</a>
+<nav>
+  <a href="#about">Про платформу</a>
+  <a href="#materials">Матеріали</a>
+  <a href="#lectures">Лекції</a>
+  <a href="#doctors">Лікарі</a>
+</nav>
+<a class="btn" href="#lectures">
+  <span class="dot"></span>Реєстрація</a>
+</div>
+</header>
 
-<footer><div class="wrap"><span>© 2026 Превента</span><span class="mono">Матеріали призначені для медичних працівників і не замінюють клінічних настанов.</span></div></footer>
+<main id="top">
+<div class="hero">
+<div class="ghost" aria-hidden="true">ПРОФІЛАКТИКА</div>
+<svg class="pulse" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90H380l24-8 20 8h60l16-50 26 110 28-130 24 78h40l22-8 20 8H1440"/></svg>
+<div class="wrap">
+<h1>Виявляти ризики раніше, ніж з’являться симптоми</h1>
+<p>Платформа для лікарів: клінічні матеріали, лекції та колеги з восьми галузей медицини — в одному місці.</p>
+<div class="acts"><a class="btn solid" href="#lectures"><span class="dot"></span>Обрати лекцію</a><a class="btn" href="#materials">Читати матеріали</a></div>
+</div>
+<div class="glass g1"><b>Найближча лекція</b><small>Ендокринологія · 24 листопада, 19:00<br>Предіабет: коли діяти</small></div>
+<div class="glass g2"><b>Ваш курс</b><div class="ring"><span>75%</span></div><small>«Ризики після 50» пройдено</small></div>
+</div>
 
-<dialog id="dlg"><button class="x" data-act="x" aria-label="Закрити">×</button><div id="dc"></div></dialog>
-<div id="toast" role="status" aria-live="polite"></div>
+<section class="paper mission" id="about"><div class="wrap">
+<ul class="tabs" role="tablist" aria-label="Про платформу"></ul>
+<div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section class="values" aria-label="Цінності"><div class="wrap">
+<div class="iris" aria-hidden="true"></div>
+<div class="vals">
+<p><mark>Доказовість</mark> — кожен матеріал спирається на клінічні настанови та рецензований експертом.</p>
+<p><mark>Практичність</mark> — чек-листи й алгоритми, які можна застосувати на наступному прийомі.</p>
+<p><mark>Міждисциплінарність</mark> — ризики пацієнта бачать разом ендокринолог, ревматолог і геріатр.</p>
+</div></div></section>
+
+<section class="paper" id="materials"><div class="wrap">
+<div class="bar"><h2>Матеріали</h2></div>
+<div class="chips" data-for="mat" role="group" aria-label="Фільтр за галуззю"></div>
+<div class="grid" id="mat"></div>
+</div></section>
+
+<section id="lectures" style="background:var(--paper);color:#0a0f18"><div class="wrap">
+<div class="bar"><h2>Найближчі лекції</h2></div>
+<div id="lect"></div>
+</div></section>
+
+<section class="doctors" id="doctors"><div class="wrap">
+<div class="bar"><h2>Лікарі платформи</h2></div>
+<div class="chips" data-for="docs" role="group" aria-label="Фільтр за галуззю"></div>
+<div class="grid docs" id="docs"></div>
+</div></section>
+
+<div class="cta"><div class="wrap"><h2>Профілактика починається з лікаря</h2><a class="btn solid" href="#lectures"><span class="dot"></span>Зареєструватись на лекцію</a></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Превента</span><span>Матеріали призначені для медичних працівників і не замінюють клінічних настанов.</span></div></footer>
+
+<dialog id="dlg"><form method="dialog" id="frm">
+<h3>Реєстрація на лекцію</h3><p id="dt"></p>
+<label>Ім’я та прізвище<input name="n" required autocomplete="name"></label>
+<label>Електронна пошта<input name="e" type="email" required autocomplete="email"></label>
+<label>Спеціальність<input name="s" autocomplete="off"></label>
+<div class="row"><button class="btn" value="cancel" formnovalidate>Скасувати</button><button class="btn solid" id="go" value="ok">Зареєструватись</button></div>
+</form><p class="ok" id="done" hidden></p></dialog>
+
 <script src="script.js"></script>
+
+  <footer>
+    <!-- Підвал сайту, якщо він потрібен -->
+  </footer>
 </body>
 </html>

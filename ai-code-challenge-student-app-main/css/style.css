@@ -134,85 +134,14 @@ nav{display:none}header .wrap{justify-content:space-between}.glass{display:none}
 .lr{grid-template-columns:1fr;gap:10px}
 .paper,.plain,.doctors{padding:80px 0}.paper{background-size:50% 25%}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1}.pulse path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse path{animation:none;stroke-dashoffset:0}.iris{animation:none}}
 
-@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
-.ring{transition:--p 1.8s var(--ease)}
-.iris{animation:br 7s ease-in-out infinite,sp 120s linear infinite}@keyframes sp{to{rotate:360deg}}
-header .sp{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--hl));transform:scaleX(0);transform-origin:0 50%}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,35%),rgba(74,163,255,.2),transparent 60%)}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
-.w i{display:inline-block;font-style:normal;transform:translateY(110%);animation:up 1s var(--ease) forwards;animation-delay:var(--d)}
-@keyframes up{to{transform:none}}
-.hero p{animation:fu 1s .9s var(--ease) backwards}.hero .acts{animation:fu 1s 1.1s var(--ease) backwards}
-@keyframes fu{from{opacity:0;transform:translateY(20px)}}
-.glass{animation:fl 7s ease-in-out infinite alternate}.g2{animation-delay:-3s}
-@keyframes fl{to{transform:translateY(-14px)}}
-.btn{position:relative;overflow:hidden}
-.btn.s::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
-.btn.s:hover::after{transform:translateX(120%)}.btn:active{transform:scale(.97)}
-.card,.plan{will-change:transform}
-.tick{overflow:hidden;background:#050b14;border-block:1px solid rgba(255,255,255,.08);padding:22px 0}
-.tick div{display:flex;width:max-content;animation:tk 45s linear infinite}
-.tick span{padding-right:56px;font:300 clamp(20px,2.4vw,30px) var(--head);color:#6f86a3;white-space:nowrap}
-.tick span::after{content:"✦";margin-left:56px;color:var(--glow);opacity:.7}
-.tick:hover div{animation-play-state:paused}
-@keyframes tk{to{transform:translateX(-50%)}}
-.mt button{transition:color .3s,transform .5s var(--ease)}.mt button:hover{transform:translateX(8px)}.mt button[aria-selected=true]{transform:translateX(16px)}
-.mp.fx{animation:fx .7s var(--ease)}@keyframes fx{from{opacity:0;transform:translateY(16px)}}
-.vals p{transition:transform .5s var(--ease)}.vals p:hover{transform:translateX(10px)}
-.pv{border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 125%,var(--blue),#050b14 72%);color:#fff}
-.pv .scr{aspect-ratio:16/9;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:16px}
-.pv .mono{color:#b4c6d8}
-.ctl{display:flex;align-items:center;gap:16px;padding:14px 22px;background:rgba(0,0,0,.35)}
-.play.sm{width:46px;height:46px;font-size:14px;flex:none}
-.pb{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-.pb i{display:block;height:100%;background:var(--glow);box-shadow:0 0 12px var(--glow);transition:width .5s var(--ease)}
-.doc .pb,.lr .pb{background:rgba(10,15,24,.1)}.doc .pb.lg{height:8px;margin:12px 0}.lr .pb{height:4px;margin-top:12px}.pv .pb{background:rgba(255,255,255,.18)}
-.lr.done{background:linear-gradient(100deg,#2f86e0,#4aa3ff 140%);color:#fff;border-radius:16px;padding-left:22px;padding-right:22px;border-color:transparent;box-shadow:0 14px 40px rgba(47,134,224,.35);animation:gl 3s ease-in-out infinite alternate}
-@keyframes gl{to{box-shadow:0 14px 60px rgba(74,163,255,.6)}}
-.lr.done:hover{padding-left:30px}.lr.done p,.lr.done time small{color:rgba(255,255,255,.85)}
-.lr.done .pb{background:rgba(255,255,255,.3)}.lr.done .pb i{background:#fff;box-shadow:none}
-.lr.done .btn{color:#fff;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.12)}
-.lr.rv.done.in{animation:rvin .95s var(--ease) backwards,gl 3s ease-in-out .95s infinite alternate}
-.q{border:1px solid var(--ln);border-radius:6px;background:#fff;padding:20px 24px;margin:0 0 16px;transition:background .4s,border-color .4s}
-.q legend{padding:0 8px;font:400 19px var(--head)}.q b{font:400 19px var(--head)}
-.op{display:flex;gap:10px;align-items:center;padding:8px 0;color:#0a0f18;cursor:pointer;transition:transform .3s var(--ease)}.op:hover{transform:translateX(6px)}
-.q.ok{border-color:#2f9e63;background:#eef9f2}.q.no{border-color:#d0584a;background:#fdf1ef}
-.res{font:400 28px var(--head);margin:6px 0 20px}
+/*
+  Додай тут стилі свого фрагмента з Figma.
 
-.princ{position:relative;overflow:hidden;isolation:isolate;padding:130px 0 150px;background:radial-gradient(ellipse 80% 45% at 50% 105%,rgba(47,134,224,.7),transparent 70%),linear-gradient(#050b14,#08203f 130%)}
-.princ .ghost.g3{bottom:-2%;z-index:-1}
-.princ h2{font-size:clamp(36px,6vw,84px);max-width:11em;color:#dfe7f2}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px;align-items:start}
-.pc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:28px;min-height:360px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--wl);backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.3);transition:border-color .4s,transform .35s var(--ease)}
-.pc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(74,163,255,.28),transparent 70%)}
-.pc:hover{border-color:rgba(74,163,255,.6)}.pc:hover::before{opacity:1}
-.pc:nth-child(2){margin-top:50px}.pc:nth-child(3){margin-top:100px}
-.pc .mono{color:#8fa2bb;margin-top:auto}
-.pc h3{font-size:clamp(26px,2.6vw,34px);color:#eef4fb}
-.pc p{margin:0;color:#9fb0c6;font-size:15.5px}
-.pvz{height:90px}.pvz svg{width:100%;height:100%}
-.pvz path{fill:none;stroke:var(--glow);stroke-width:2;filter:drop-shadow(0 0 6px var(--glow));stroke-dasharray:420;animation:pd 3.6s ease-in-out infinite}
-@keyframes pd{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
-.ck{list-style:none;margin:0;padding:0;display:grid;gap:12px;height:90px;align-content:start}
-.ck li{display:flex;align-items:center;gap:12px;font-size:15px;color:#b4c6d8}
-.ck li::before{content:"✓";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:transparent;border:1px solid rgba(255,255,255,.3);animation:tk2 4.5s ease-in-out infinite;animation-delay:var(--t,0s)}
-.ck li:nth-child(2){--t:.9s}.ck li:nth-child(3){--t:1.8s}
-@keyframes tk2{0%,15%{background:none;color:transparent;border-color:rgba(255,255,255,.3)}30%,85%{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 14px rgba(74,163,255,.7)}100%{background:none;color:transparent}}
-.vn{position:relative;height:90px}
-.vn i{position:absolute;top:8px;width:74px;height:74px;border-radius:50%;background:rgba(74,163,255,.45);mix-blend-mode:screen;filter:blur(1px);animation:vo 6s ease-in-out infinite alternate}
-.vn i:nth-child(1){left:calc(50% - 74px)}.vn i:nth-child(2){left:calc(50% - 37px);background:rgba(143,179,207,.5);animation-delay:-2s}.vn i:nth-child(3){left:50%;background:rgba(47,134,224,.55);animation-delay:-4s}
-@keyframes vo{to{transform:translate(10px,-6px) scale(1.1)}}
-.mailbox{display:flex;gap:22px;align-items:center;padding:24px 28px;border-radius:6px;background:#fff;border:1px solid var(--ln);margin-bottom:12px}
-.mailbox h3{margin:0 0 6px!important;font-size:24px}.mailbox p{margin:0 0 16px}
-.env{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--hl);animation:bob 2.2s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-8px) rotate(-6deg)}}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr;margin-top:40px}.pc:nth-child(n){margin-top:0}.princ{padding:90px 0 100px}.mailbox{flex-direction:column;align-items:flex-start}}
-
-.logo{display:flex;align-items:center;line-height:0}
-.mk{width:42px;height:42px;filter:drop-shadow(0 6px 14px rgba(47,134,224,.5));transition:transform .5s var(--ease),filter .5s}
-.logo:hover .mk{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 8px 20px rgba(74,163,255,.85))}
-.gw{animation:gwp 3.4s ease-in-out infinite alternate}@keyframes gwp{to{opacity:.65}}
-.iris.pi{position:absolute;z-index:-1;left:-12%;top:270px;width:min(680px,70vw);margin:0;-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent 92%);mask-image:linear-gradient(90deg,#000 35%,transparent 92%)}
-@media(max-width:900px){.iris.pi{left:-30%;top:60px;opacity:.7}}
+  Пам'ятай про:
+  - кольори та типографіку;
+  - відступи й розміри;
+  - Flexbox або Grid;
+  - адаптацію для мобільних екранів.
+*/
