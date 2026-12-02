@@ -1,88 +1,516 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Мій навчальний вебпроєкт">
-  <title>Мій вебпроєкт</title>
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Превента — платформа превентивної медицини для лікарів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050b14;--navy:#0a1d38;--blue:#2f86e0;--glow:#4aa3ff;--paper:#f5f7fa;--hl:#bfe0ff;--ln:rgba(10,15,24,.1);--wl:rgba(255,255,255,.15);--mute:#8a94a3;
+--head:"Inter Tight","Helvetica Neue",Arial,sans-serif;--body:Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:#e8eef7;font:300 17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.mono{font:300 13px/1.5 var(--body);color:var(--mute)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+header{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);background:rgba(5,11,20,.6);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+header .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{font:500 20px var(--head);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:28px;font-size:14px;margin:0 auto 0 20px}
+nav a{text-decoration:none;color:#aab6c7;transition:color .3s}nav a:hover,nav a.on{color:#fff}
+#hs{display:flex;gap:10px;align-items:center}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);font-size:16px}
+.ib b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--glow);color:var(--ink);font:500 11px/18px var(--body);text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;padding:11px 22px;border-radius:999px;font-size:15px;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{background:rgba(74,163,255,.25);border-color:var(--glow)}
+.btn.s{background:var(--blue);border-color:var(--blue)}.btn.s:hover{background:var(--glow);border-color:var(--glow)}
+.btn.d{background:var(--ink);border-color:var(--ink);color:#fff}.btn.d:hover{background:#12315a;border-color:#12315a}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden;
+background:radial-gradient(ellipse 80% 45% at 50% 105%,rgba(47,134,224,.75),transparent 70%),linear-gradient(#050b14,#08203f 130%)}
+.ghost{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font:600 clamp(90px,19vw,280px)/1 var(--head);letter-spacing:-.04em;color:rgba(74,163,255,.14);white-space:nowrap;user-select:none;pointer-events:none}
+.hw{position:relative;width:100%}
+.hero h1{font-size:clamp(40px,7vw,96px);max-width:11em;color:#dfe7f2}
+.hero p{max-width:34em;color:#9fb0c6;font-size:19px;margin:28px 0 36px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.glass{position:absolute;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--wl);backdrop-filter:blur(18px);border-radius:24px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.glass small{display:block;color:#8fa2bb;font-size:13px;line-height:1.4;margin-top:6px}
+.g1{right:max(24px,calc(50% - 600px));top:18%;width:260px}
+.g2{right:max(140px,calc(50% - 480px));bottom:20%;width:230px;text-align:center}
+.ring{width:88px;height:88px;margin:12px auto 0;border-radius:50%;display:grid;place-items:center;font:500 20px var(--head);background:conic-gradient(var(--glow) 0 var(--p,0%),rgba(255,255,255,.1) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:7px;background:#0b1626;border-radius:50%}.ring span{position:relative;z-index:1}
+.pulse{position:absolute;left:0;width:100%;bottom:17%;height:160px;opacity:.9}
+.pulse path{fill:none;stroke:var(--glow);stroke-width:2;filter:drop-shadow(0 0 8px var(--glow));stroke-dasharray:2400;stroke-dashoffset:2400;animation:dr 3.2s .3s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.rv{opacity:0}.rv.in{opacity:1;animation:rvin .95s var(--ease) backwards;animation-delay:var(--rd,0s)}
+@keyframes rvin{from{opacity:0;transform:translateY(28px)}}
+.grid>.rv:nth-child(4n+2){--rd:.1s}.grid>.rv:nth-child(4n+3){--rd:.2s}.grid>.rv:nth-child(4n+4){--rd:.3s}
+#app{animation:pg .5s}@keyframes pg{from{opacity:0}}
+
+/* paper slides */
+.paper{background:var(--paper);color:#0a0f18;position:relative;padding:110px 0;
+background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:25% 25%;background-position:-1px -1px}
+.plain{background:var(--paper);color:#0a0f18;padding:110px 0}
+mark{background:var(--hl);color:inherit;padding:0 .12em}
+.mission .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.mt{list-style:none;margin:0;padding:0}
+.mt button{display:block;background:none;border:0;padding:4px 0;text-align:left;font:400 clamp(28px,4vw,46px)/1.25 var(--head);letter-spacing:-.02em;color:#c3c9d2;transition:color .25s}
+.mt button:hover{color:#8a94a3}.mt button[aria-selected=true]{color:#0a0f18}
+.mp{font:300 clamp(22px,2.6vw,30px)/1.3 var(--head);letter-spacing:-.01em;min-height:12em}
+
+/* values */
+.values{background:#000;color:#dbe6f5;overflow:hidden}
+.values .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;align-items:center;gap:40px}
+.iris{width:min(560px,90%);aspect-ratio:1;border-radius:50%;margin-left:-18%;background:radial-gradient(circle,#000 0 17%,transparent 17.5%),radial-gradient(circle,transparent 0 40%,rgba(120,200,255,.55) 62%,rgba(30,90,170,.9) 78%,#06101f 100%),repeating-conic-gradient(from 0deg,#1b5fa8 0 1.6deg,#7cc4ff 1.6deg 3deg,#0d3a6e 3deg 4.6deg);box-shadow:0 0 120px rgba(74,163,255,.25);animation:br 7s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.03)}}
+.vals{display:grid;gap:44px}.vals p{margin:0;max-width:24em}
+.vals p:nth-child(2){margin-left:18%}.vals p:nth-child(3){margin-left:6%}.vals mark{background:var(--hl);color:#06101f}
+
+/* content */
+.bar{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.bar h2{font-size:clamp(34px,5vw,64px)}
+.more{font-size:15px;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;min-height:240px;padding:26px;border-radius:6px;background:#fff;border:1px dashed rgba(10,15,24,.25);color:#0a0f18;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,50,90,.12)}
+.card h3{font-size:22px;line-height:1.2;opacity:.6}
+.card .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card.dk{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px dashed rgba(255,255,255,.25);color:#dbe6f5;backdrop-filter:blur(14px)}
+.tag{color:#1b5fa8;font-size:13px}.dk .tag{color:var(--glow)}
+.badge{font-size:12px;padding:4px 11px;border-radius:99px}
+.fr{background:#d3ecdd;color:#14532d}.pd{background:#0a1d38;color:var(--hl)}
+.ava{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#4aa3ff,#0d3a6e)}.ava.l{width:120px;height:120px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:99px;background:rgba(10,15,24,.06);width:max-content;max-width:100%;overflow:auto}
+.tabs a,.tabs button{border:0;background:none;font-size:inherit;padding:10px 22px;border-radius:99px;text-decoration:none;white-space:nowrap;transition:background .3s}
+.tabs [aria-selected=true]{background:var(--hl)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+.chip{border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:7px 16px;font-size:14px;opacity:.55;transition:opacity .2s,background .2s}
+.chip:hover{opacity:.9}.chip[aria-pressed=true]{opacity:1;background:var(--hl);color:#0a0f18;border-color:var(--hl)}
+.note{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:18px 24px;border-radius:6px;background:var(--hl);margin-bottom:26px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.plan{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:6px;background:#fff;border:1px solid var(--ln)}
+.plan.hot{background:linear-gradient(160deg,#0f3a6b,#050b14);color:#e6f0fb;border-color:transparent}
+.plan h3{font-size:26px}.plan .pr{font:400 44px var(--head);letter-spacing:-.03em}
+.plan ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}.plan li::before{content:"→ ";color:var(--blue)}.hot li::before{color:var(--glow)}
+.plan .btn{margin-top:auto;justify-content:center}.plan:not(.hot) .btn{background:var(--ink);color:#fff;border-color:var(--ink)}.hot .btn{background:var(--blue);border-color:var(--blue)}
+.lr{display:grid;grid-template-columns:130px 1.4fr auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--ln);text-decoration:none;transition:padding .35s var(--ease)}
+.lr:hover{padding-left:12px}.lr:last-child{border-bottom:1px solid var(--ln)}
+.lr time{font:400 34px/1 var(--head);letter-spacing:-.02em}.lr time small{display:block;margin-top:6px;font:300 14px var(--body);color:var(--mute);letter-spacing:0}
+.lr h3{font-size:22px;line-height:1.2}.lr p{margin:4px 0 0;color:#566173;font-size:15px}
+.lr .btn{color:#0a0f18;border-color:#0a0f18;background:none}.lr:hover .btn{background:var(--hl);border-color:var(--hl)}
+.doctors{background:linear-gradient(#050b14,#0a1d38);padding:110px 0}
+.cta2{text-align:center;padding:140px 24px;background:radial-gradient(ellipse 70% 80% at 50% 120%,rgba(47,134,224,.7),transparent 70%),#050b14}
+.cta2 h2{font-size:clamp(40px,7vw,96px);max-width:12em;margin:0 auto 36px}
+
+/* inner pages */
+.phead{padding:140px 24px 60px;background:radial-gradient(ellipse 70% 90% at 50% 130%,rgba(47,134,224,.45),transparent 70%)}
+.phead h1{font-size:clamp(40px,6.5vw,88px);color:#dfe7f2}
+.phead p{color:#9fb0c6;max-width:36em;margin:18px 0 0;font-size:18px}
+.back{display:inline-block;margin-bottom:22px;color:#8fa2bb;text-decoration:none;font-size:15px}
+.doc{max-width:760px}.doc h3{font-size:26px;margin:34px 0 12px}.doc p,.doc li{color:#34475c}
+.lockbox{position:relative}.lockbox .bl{filter:blur(7px);user-select:none;pointer-events:none}
+.lockbox .cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.player{aspect-ratio:16/9;border-radius:14px;display:grid;place-items:center;align-content:center;gap:14px;color:#fff;background:radial-gradient(ellipse at 50% 125%,var(--blue),#050b14 72%)}
+.play{width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);backdrop-filter:blur(10px);font-size:26px}
+.player .mono{color:#b4c6d8}
+footer{padding:28px 0;font-size:14px;color:#6e7f96;background:#050b14}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+dialog{border:1px solid var(--wl);border-radius:24px;background:#0b1626;color:#e8eef7;padding:32px;width:min(460px,92vw);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+dialog h3{font-size:28px;margin-bottom:8px}dialog p{color:#8fa2bb;font-size:15px}
+.x{position:absolute;top:14px;right:18px;background:none;border:0;font-size:28px;opacity:.6}
+dialog label{display:block;font-size:14px;color:#aab6c7;margin-bottom:14px}
+dialog input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.er{color:#ffb4a8;font-size:14px;min-height:20px}
+.sw{display:flex;gap:6px;margin:14px 0 20px}.sw button{flex:1;padding:9px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:none}.sw [aria-pressed=true]{background:var(--hl);color:var(--ink)}
+.ml{padding:16px 0;border-top:1px solid var(--wl)}.ml b{font-weight:400}.ml .btn{margin-top:10px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--hl);color:var(--ink);padding:12px 22px;border-radius:99px;transition:all .4s var(--ease);z-index:60;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+nav{display:none}header .wrap{justify-content:space-between}.glass{display:none}
+.mission .wrap,.values .wrap{grid-template-columns:1fr}
+.iris{margin:40px auto 0}.vals{padding:20px 0 70px}.vals p:nth-child(n){margin-left:0}
+.lr{grid-template-columns:1fr;gap:10px}
+.paper,.plain,.doctors{padding:80px 0}.paper{background-size:50% 25%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1}.pulse path{stroke-dashoffset:0}}
+
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.ring{transition:--p 1.8s var(--ease)}
+.iris{animation:br 7s ease-in-out infinite,sp 120s linear infinite}@keyframes sp{to{rotate:360deg}}
+header .sp{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--hl));transform:scaleX(0);transform-origin:0 50%}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,35%),rgba(74,163,255,.2),transparent 60%)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
+.w i{display:inline-block;font-style:normal;transform:translateY(110%);animation:up 1s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes up{to{transform:none}}
+.hero p{animation:fu 1s .9s var(--ease) backwards}.hero .acts{animation:fu 1s 1.1s var(--ease) backwards}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}}
+.glass{animation:fl 7s ease-in-out infinite alternate}.g2{animation-delay:-3s}
+@keyframes fl{to{transform:translateY(-14px)}}
+.btn{position:relative;overflow:hidden}
+.btn.s::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn.s:hover::after{transform:translateX(120%)}.btn:active{transform:scale(.97)}
+.card,.plan{will-change:transform}
+.tick{overflow:hidden;background:#050b14;border-block:1px solid rgba(255,255,255,.08);padding:22px 0}
+.tick div{display:flex;width:max-content;animation:tk 45s linear infinite}
+.tick span{padding-right:56px;font:300 clamp(20px,2.4vw,30px) var(--head);color:#6f86a3;white-space:nowrap}
+.tick span::after{content:"✦";margin-left:56px;color:var(--glow);opacity:.7}
+.tick:hover div{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.mt button{transition:color .3s,transform .5s var(--ease)}.mt button:hover{transform:translateX(8px)}.mt button[aria-selected=true]{transform:translateX(16px)}
+.mp.fx{animation:fx .7s var(--ease)}@keyframes fx{from{opacity:0;transform:translateY(16px)}}
+.vals p{transition:transform .5s var(--ease)}.vals p:hover{transform:translateX(10px)}
+.pv{border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 125%,var(--blue),#050b14 72%);color:#fff}
+.pv .scr{aspect-ratio:16/9;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:16px}
+.pv .mono{color:#b4c6d8}
+.ctl{display:flex;align-items:center;gap:16px;padding:14px 22px;background:rgba(0,0,0,.35)}
+.play.sm{width:46px;height:46px;font-size:14px;flex:none}
+.pb{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.pb i{display:block;height:100%;background:var(--glow);box-shadow:0 0 12px var(--glow);transition:width .5s var(--ease)}
+.doc .pb,.lr .pb{background:rgba(10,15,24,.1)}.doc .pb.lg{height:8px;margin:12px 0}.lr .pb{height:4px;margin-top:12px}.pv .pb{background:rgba(255,255,255,.18)}
+.lr.done{background:linear-gradient(100deg,#2f86e0,#4aa3ff 140%);color:#fff;border-radius:16px;padding-left:22px;padding-right:22px;border-color:transparent;box-shadow:0 14px 40px rgba(47,134,224,.35);animation:gl 3s ease-in-out infinite alternate}
+@keyframes gl{to{box-shadow:0 14px 60px rgba(74,163,255,.6)}}
+.lr.done:hover{padding-left:30px}.lr.done p,.lr.done time small{color:rgba(255,255,255,.85)}
+.lr.done .pb{background:rgba(255,255,255,.3)}.lr.done .pb i{background:#fff;box-shadow:none}
+.lr.done .btn{color:#fff;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.12)}
+.lr.rv.done.in{animation:rvin .95s var(--ease) backwards,gl 3s ease-in-out .95s infinite alternate}
+.q{border:1px solid var(--ln);border-radius:6px;background:#fff;padding:20px 24px;margin:0 0 16px;transition:background .4s,border-color .4s}
+.q legend{padding:0 8px;font:400 19px var(--head)}.q b{font:400 19px var(--head)}
+.op{display:flex;gap:10px;align-items:center;padding:8px 0;color:#0a0f18;cursor:pointer;transition:transform .3s var(--ease)}.op:hover{transform:translateX(6px)}
+.q.ok{border-color:#2f9e63;background:#eef9f2}.q.no{border-color:#d0584a;background:#fdf1ef}
+.res{font:400 28px var(--head);margin:6px 0 20px}
+
+.princ{position:relative;overflow:hidden;isolation:isolate;padding:130px 0 150px;background:radial-gradient(ellipse 80% 45% at 50% 105%,rgba(47,134,224,.7),transparent 70%),linear-gradient(#050b14,#08203f 130%)}
+.princ .ghost.g3{bottom:-2%;z-index:-1}
+.princ h2{font-size:clamp(36px,6vw,84px);max-width:11em;color:#dfe7f2}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px;align-items:start}
+.pc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:28px;min-height:360px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--wl);backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.3);transition:border-color .4s,transform .35s var(--ease)}
+.pc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(74,163,255,.28),transparent 70%)}
+.pc:hover{border-color:rgba(74,163,255,.6)}.pc:hover::before{opacity:1}
+.pc:nth-child(2){margin-top:50px}.pc:nth-child(3){margin-top:100px}
+.pc .mono{color:#8fa2bb;margin-top:auto}
+.pc h3{font-size:clamp(26px,2.6vw,34px);color:#eef4fb}
+.pc p{margin:0;color:#9fb0c6;font-size:15.5px}
+.pvz{height:90px}.pvz svg{width:100%;height:100%}
+.pvz path{fill:none;stroke:var(--glow);stroke-width:2;filter:drop-shadow(0 0 6px var(--glow));stroke-dasharray:420;animation:pd 3.6s ease-in-out infinite}
+@keyframes pd{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:12px;height:90px;align-content:start}
+.ck li{display:flex;align-items:center;gap:12px;font-size:15px;color:#b4c6d8}
+.ck li::before{content:"✓";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:transparent;border:1px solid rgba(255,255,255,.3);animation:tk2 4.5s ease-in-out infinite;animation-delay:var(--t,0s)}
+.ck li:nth-child(2){--t:.9s}.ck li:nth-child(3){--t:1.8s}
+@keyframes tk2{0%,15%{background:none;color:transparent;border-color:rgba(255,255,255,.3)}30%,85%{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 14px rgba(74,163,255,.7)}100%{background:none;color:transparent}}
+.vn{position:relative;height:90px}
+.vn i{position:absolute;top:8px;width:74px;height:74px;border-radius:50%;background:rgba(74,163,255,.45);mix-blend-mode:screen;filter:blur(1px);animation:vo 6s ease-in-out infinite alternate}
+.vn i:nth-child(1){left:calc(50% - 74px)}.vn i:nth-child(2){left:calc(50% - 37px);background:rgba(143,179,207,.5);animation-delay:-2s}.vn i:nth-child(3){left:50%;background:rgba(47,134,224,.55);animation-delay:-4s}
+@keyframes vo{to{transform:translate(10px,-6px) scale(1.1)}}
+.mailbox{display:flex;gap:22px;align-items:center;padding:24px 28px;border-radius:6px;background:#fff;border:1px solid var(--ln);margin-bottom:12px}
+.mailbox h3{margin:0 0 6px!important;font-size:24px}.mailbox p{margin:0 0 16px}
+.env{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--hl);animation:bob 2.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px) rotate(-6deg)}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr;margin-top:40px}.pc:nth-child(n){margin-top:0}.princ{padding:90px 0 100px}.mailbox{flex-direction:column;align-items:flex-start}}
+
+.logo{display:flex;align-items:center;line-height:0}
+.mk{width:42px;height:42px;filter:drop-shadow(0 6px 14px rgba(47,134,224,.5));transition:transform .5s var(--ease),filter .5s}
+.logo:hover .mk{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 8px 20px rgba(74,163,255,.85))}
+.gw{animation:gwp 3.4s ease-in-out infinite alternate}@keyframes gwp{to{opacity:.65}}
+.iris.pi{position:absolute;z-index:-1;left:-12%;top:270px;width:min(680px,70vw);margin:0;-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent 92%);mask-image:linear-gradient(90deg,#000 35%,transparent 92%)}
+@media(max-width:900px){.iris.pi{left:-30%;top:60px;opacity:.7}}
+</style>
 </head>
 <body>
+<header id="hd"><div class="wrap">
+  <a class="logo" href="#/" aria-label="Превента — на головну"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#9fc9ff" stop-opacity=".25"/><stop offset="1" stop-color="#bfe0ff"/></linearGradient>
+<radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4aa3ff"/><stop offset=".55" stop-color="#1f6fd0" stop-opacity=".8"/><stop offset="1" stop-color="#0a1d38" stop-opacity="0"/></radialGradient>
+<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="84"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#a9d2ff"/></linearGradient>
+<clipPath id="lc"><rect x="3" y="3" width="94" height="94" rx="27"/></clipPath>
+<filter id="lbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+<rect x="3" y="3" width="94" height="94" rx="27" fill="#070b12"/>
+<g clip-path="url(#lc)"><ellipse class="gw" cx="50" cy="98" rx="52" ry="26" fill="url(#lg)" filter="url(#lbl)"/></g>
+<rect x="3.6" y="3.6" width="92.8" height="92.8" rx="26.4" fill="none" stroke="url(#lb)" stroke-width="1.2"/>
+<g fill="url(#lf)"><path d="M23 42H77C77 56 66 64 50 64C34 64 23 56 23 42Z"/><path d="M46.5 63H53.5V77H46.5Z"/><path d="M35 82C37 77.5 43 76.5 50 76.5C57 76.5 63 77.5 65 82Z"/><path d="M50.5 13.5C55.5 11 62 13.5 63 18.5C60 19.6 57 19.4 54.5 21.5C52 19 50 16.5 50.5 13.5Z"/></g>
+<g fill="none" stroke="url(#lf)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M58 43C58 31 41 33 41 24C41 17.5 48 14.5 54 18"/><path d="M57 58C68 62 66 70.5 51 71.5C37 72.5 38 78 49 78.5" stroke-width="3.6"/></g>
+<circle cx="57.6" cy="16.2" r="1" fill="#0a1d38"/></svg></a>
+  <nav aria-label="Основна навігація">
+    <a href="#/materials">Матеріали</a><a href="#/lectures">Лекції</a><a href="#/experts">Експерти</a><a href="#/materials/plans">Підписки</a>
+  </nav>
+  <div id="hs"></div>
+</div><i class="sp" id="sp"></i></header>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top">Превента</a>
-<nav>
-  <a href="#about">Про платформу</a>
-  <a href="#materials">Матеріали</a>
-  <a href="#lectures">Лекції</a>
-  <a href="#doctors">Лікарі</a>
-</nav>
-<a class="btn" href="#lectures">
-  <span class="dot"></span>Реєстрація</a>
-</div>
-</header>
+<main id="app"></main>
 
-<main id="top">
-<div class="hero">
-<div class="ghost" aria-hidden="true">ПРОФІЛАКТИКА</div>
-<svg class="pulse" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90H380l24-8 20 8h60l16-50 26 110 28-130 24 78h40l22-8 20 8H1440"/></svg>
-<div class="wrap">
-<h1>Виявляти ризики раніше, ніж з’являться симптоми</h1>
-<p>Платформа для лікарів: клінічні матеріали, лекції та колеги з восьми галузей медицини — в одному місці.</p>
-<div class="acts"><a class="btn solid" href="#lectures"><span class="dot"></span>Обрати лекцію</a><a class="btn" href="#materials">Читати матеріали</a></div>
-</div>
-<div class="glass g1"><b>Найближча лекція</b><small>Ендокринологія · 24 листопада, 19:00<br>Предіабет: коли діяти</small></div>
-<div class="glass g2"><b>Ваш курс</b><div class="ring"><span>75%</span></div><small>«Ризики після 50» пройдено</small></div>
-</div>
+<footer><div class="wrap"><span>© 2026 Превента</span><span class="mono">Матеріали призначені для медичних працівників і не замінюють клінічних настанов.</span></div></footer>
 
-<section class="paper mission" id="about"><div class="wrap">
-<ul class="tabs" role="tablist" aria-label="Про платформу"></ul>
-<div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
-</div></section>
+<dialog id="dlg"><button class="x" data-act="x" aria-label="Закрити">×</button><div id="dc"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+let cur="";
+/* ---------- дані (заглушки-чернетка) ---------- */
+const SPEC=["Ендокринологія","Геріатрія","Дерматовенерологія","Пульмонологія","Функціональна діагностика","Ревматологія","Кардіологія","Неврологія"];
+const TYPES=["Стаття","Протокол","Чек-лист","Відео"];
+const MATS=SPEC.map((s,i)=>({id:i,spec:s,type:TYPES[i%4],paid:i%2==1,title:"Назва матеріалу"}));
+const EXP=SPEC.map((s,i)=>({id:i,spec:s,name:"Ім’я Прізвище",deg:"Науковий ступінь · стаж"}));
+const LECS=[["03","грудня · 19:00",0],["10","грудня · 18:30",1],["17","грудня · 19:00",3],["24","грудня · 18:00",5]]
+  .map((d,i)=>({id:i,day:d[0],when:d[1],expert:d[2],spec:SPEC[d[2]],title:"Назва лекції"}));
+const PLANS=[
+ {id:"m",name:"Місячна",pr:"— ₴",per:"на місяць",pts:["Усі платні матеріали","Записи лекцій","Скасування будь-коли"]},
+ {id:"y",name:"Річна",pr:"— ₴",per:"на рік",hot:1,pts:["Усе з місячної","Чек-листи та шаблони","Пріоритетна реєстрація на лекції"]},
+ {id:"t",name:"Команда",pr:"— ₴",per:"за місце",pts:["Від 5 лікарів","Спільна бібліотека","Єдиний рахунок"]}];
+const PANELS=[
+ ["Місія","Зробити профілактику частиною щоденної практики",`Ми збираємо перевірені знання, експертів і живі лекції, <mark>щоб ризик було видно задовго до діагнозу.</mark>`,`<div class="v-r" aria-hidden="true"><i></i><i></i><i></i></div>`],
+ ["Підхід","Від групи ризику до рішення",`Кожен матеріал — короткий алгоритм: <mark>кого обстежувати, чим і що робити з результатом.</mark>`,`<div class="pl vis"><span>Група ризику</span><b>→</b><span>Скринінг</span><b>→</b><span>Рішення</span></div>`],
+ ["Для кого","Для тих, хто бачить пацієнта першим",`Лікарі первинної ланки, вузькі спеціалісти та інтерни, <mark>які хочуть оновлювати знання без зайвого шуму.</mark>`,`<div class="pl vis"><span>Сімейні лікарі</span><span>Терапевти</span><span>Спеціалісти</span><span>Інтерни</span></div>`],
+ ["Спільнота","Один пацієнт — кілька поглядів",`Експерти різних галузей розбирають складні випадки разом <mark>і діляться робочими рішеннями.</mark>`,`<div class="v-d vis" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="animation-delay:${(i*37%30)/10}s"></i>`).join("")}</div>`]];
 
-<section class="values" aria-label="Цінності"><div class="wrap">
-<div class="iris" aria-hidden="true"></div>
-<div class="vals">
-<p><mark>Доказовість</mark> — кожен матеріал спирається на клінічні настанови та рецензований експертом.</p>
-<p><mark>Практичність</mark> — чек-листи й алгоритми, які можна застосувати на наступному прийомі.</p>
-<p><mark>Міждисциплінарність</mark> — ризики пацієнта бачать разом ендокринолог, ревматолог і геріатр.</p>
-</div></div></section>
+/* ---------- утиліти ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mem={};
+const db={
+ get(k,d){if(k in mem)return mem[k];try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
+ set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const S={f:"Всі",ef:"Всі"};
+let T=null,POS=0;const W={tab:"k"};
+let toastT;
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),3600)}
 
-<section class="paper" id="materials"><div class="wrap">
-<div class="bar"><h2>Матеріали</h2></div>
-<div class="chips" data-for="mat" role="group" aria-label="Фільтр за галуззю"></div>
-<div class="grid" id="mat"></div>
-</div></section>
+/* ---------- акаунти та лекції ----------
+   Демо працює у браузері (localStorage). У робочій версії замініть ці функції
+   запитами до бекенду: POST /api/auth/*, POST /api/lectures/:id/register
+   (сервер створює токен і надсилає лист через SMTP/Resend/SendGrid),
+   GET /api/lectures/:id/watch?token=… (сервер перевіряє токен і акаунт). */
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const me=()=>{const e=db.get("pv_s",null);return e?(db.get("pv_u",{})[e]||null):null};
+const regs=()=>db.get("pv_r",{});
+const reg1=id=>{const u=me();return u&&regs()[u.email]&&regs()[u.email][id]};
+const prog=id=>{const u=me();return (u&&(db.get("pv_p",{})[u.email]||{})[id])||{p:0,t:null,ans:null,last:0}};
+function setProg(id,o){const u=me();if(!u)return;const a=db.get("pv_p",{});a[u.email]=a[u.email]||{};a[u.email][id]={...prog(id),...o};db.set("pv_p",a)}
+const overall=()=>Math.round(LECS.reduce((s,l)=>s+prog(l.id).p,0)/LECS.length);
+const doneN=()=>LECS.filter(l=>prog(l.id).p>=100).length;
+const mails=e=>db.get("pv_m",[]).filter(m=>m.to==e);
+async function signUp(name,email,pass){
+ email=email.trim().toLowerCase();const u=db.get("pv_u",{});
+ if(u[email])throw new Error("Акаунт із такою поштою вже існує");
+ u[email]={name:name.trim(),email,h:await sha(pass),plan:null};db.set("pv_u",u);db.set("pv_s",email)}
+async function signIn(email,pass){
+ email=email.trim().toLowerCase();const x=db.get("pv_u",{})[email];
+ if(!x||x.h!==await sha(pass))throw new Error("Невірна пошта або пароль");
+ db.set("pv_s",email)}
+function setPlan(p){const u=db.get("pv_u",{}),e=db.get("pv_s",null);if(!e)return;u[e].plan=p;db.set("pv_u",u)}
+function registerLecture(l){
+ const u=me();if(!u)return openAuth();
+ const token=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ const r=regs();(r[u.email]=r[u.email]||{})[l.id]={token};db.set("pv_r",r);
+ db.set("pv_m",[...db.get("pv_m",[]),{to:u.email,lec:l.id,token,ts:Date.now()}]);
+ renderHeader();render(true);toast("Лист із посиланням надіслано на "+u.email)}
 
-<section id="lectures" style="background:var(--paper);color:#0a0f18"><div class="wrap">
-<div class="bar"><h2>Найближчі лекції</h2></div>
-<div id="lect"></div>
-</div></section>
+/* ---------- діалоги ---------- */
+function openDlg(h){$("#dc").innerHTML=h;const d=$("#dlg");if(!d.open)d.showModal()}
+function openAuth(mode="in"){
+ const up=mode=="up";
+ openDlg(`<h3>${up?"Створити акаунт":"Вхід"}</h3><p>Акаунт потрібен, щоб реєструватись на лекції та відкривати платні матеріали.</p>
+ <div class="sw"><button data-act="mode" data-m="in" aria-pressed="${!up}">Вхід</button><button data-act="mode" data-m="up" aria-pressed="${up}">Реєстрація</button></div>
+ <form id="af" data-m="${mode}">${up?`<label>Ім’я та прізвище<input name="name" required autocomplete="name"></label>`:""}
+ <label>Електронна пошта<input name="email" type="email" required autocomplete="email"></label>
+ <label>Пароль<input name="pass" type="password" required minlength="6" autocomplete="${up?"new-password":"current-password"}"></label>
+ <div class="er" id="er"></div><button class="btn s" type="submit">${up?"Створити акаунт":"Увійти"}</button></form>`)}
+function openInbox(){
+ const u=me();if(!u)return openAuth();
+ const m=mails(u.email).reverse();
+ openDlg(`<h3>Пошта</h3><p class="mono">Демо-скринька. У робочій версії ці листи приходять на ${esc(u.email)}.</p>
+ ${m.map(x=>`<div class="ml"><b>Підтвердження реєстрації на лекцію</b><p>Ви зареєстровані на «${LECS[x.lec].title}» (${LECS[x.lec].day} ${LECS[x.lec].when}). Натисніть кнопку, щоб відкрити лекцію.</p><a class="btn s" href="#/watch/${x.lec}/${x.token}" data-act="x">Дивитись лекцію</a></div>`).join("")||"<p>Листів поки немає.</p>"}`)}
+function openAcct(){
+ const u=me();if(!u)return openAuth();
+ const r=Object.keys(regs()[u.email]||{});const pl=PLANS.find(p=>p.id==u.plan);
+ openDlg(`<h3>${esc(u.name)}</h3><p class="mono">${esc(u.email)}</p><p>Підписка: ${pl?pl.name:"немає"}</p>
+ <p>Лекції:<br>${r.map(i=>`<a href="#/lecture/${i}" data-act="x">${LECS[i].day} ${LECS[i].when}</a> — ${prog(i).p}%`).join("<br>")||"поки немає"}</p>
+ <button class="btn s" data-act="out">Вийти</button>`)}
 
-<section class="doctors" id="doctors"><div class="wrap">
-<div class="bar"><h2>Лікарі платформи</h2></div>
-<div class="chips" data-for="docs" role="group" aria-label="Фільтр за галуззю"></div>
-<div class="grid docs" id="docs"></div>
-</div></section>
+/* ---------- компоненти ---------- */
+const shell=(t,sub,inner,back)=>`<section class="phead wrap">${back?`<a class="back" href="${back[0]}">← ${back[1]}</a><br>`:""}<h1 class="rv">${t}</h1><p class="rv">${sub}</p></section><section class="paper"><div class="wrap">${inner}</div></section>`;
+const chips=k=>`<div class="chips" role="group" aria-label="Галузь">${["Всі",...SPEC].map(s=>`<button class="chip" data-act="chip" data-k="${k}" data-v="${s}" aria-pressed="${S[k]==s}">${s}</button>`).join("")}</div>`;
+const badge=m=>`<span class="badge ${m.paid?"pd":"fr"}">${m.paid?"Платний":"Безкоштовний"}</span>`;
+const matCard=m=>`<a class="card rv" href="#/material/${m.id}"><span class="mono tag">${m.spec}</span><h3>${m.title}</h3><div class="row"><span class="mono">${m.type} · — хв</span>${badge(m)}</div></a>`;
+const expCard=(e,dk)=>`<a class="card rv ${dk?"dk":""}" href="#/expert/${e.id}"><div class="ava"></div><h3>${e.name}</h3><span class="mono tag">${e.spec}</span><span class="mono" style="margin-top:auto;opacity:.7">${e.deg}</span></a>`;
+const lecRow=l=>{const P=prog(l.id),dn=P.p>=100;return `<a class="lr rv ${dn?"done":""}" href="#/lecture/${l.id}"><time>${l.day}<small class="mono">${l.when}</small></time><div><h3>${l.title}</h3><p class="mono">${l.spec} · ${EXP[l.expert].name}</p>${P.p?`<div class="pb"><i style="width:${P.p}%"></i></div>`:""}</div><span class="btn">${dn?"Переглянуто ✓":P.p?P.p+"%":"Детальніше"}</span></a>`};
+const words=t=>t.split(" ").map((w,i)=>`<span class="w"><i style="--d:${(i*.09).toFixed(2)}s">${w}</i></span>`).join(" ");
+const hasPlan=()=>{const u=me();return !!(u&&u.plan)};
 
-<div class="cta"><div class="wrap"><h2>Профілактика починається з лікаря</h2><a class="btn solid" href="#lectures"><span class="dot"></span>Зареєструватись на лекцію</a></div></div>
-</main>
-<footer><div class="wrap"><span>© 2026 Превента</span><span>Матеріали призначені для медичних працівників і не замінюють клінічних настанов.</span></div></footer>
+function plansHTML(){
+ const u=me();
+ return `<div class="plans">${PLANS.map(p=>`<div class="plan ${p.hot?"hot":""}"><h3>${p.name}</h3><div class="pr">${p.pr}</div><span class="mono">${p.per}</span><ul>${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <button class="btn" data-act="plan" data-id="${p.id}">${u&&u.plan==p.id?"Активна · скасувати":"Обрати"}</button></div>`).join("")}</div>
+ <p class="mono" style="margin-top:22px;color:#566a80">Ціни — заглушки. Для реальної оплати підключіть платіжний сервіс (наприклад, LiqPay, Stripe).</p>`}
 
-<dialog id="dlg"><form method="dialog" id="frm">
-<h3>Реєстрація на лекцію</h3><p id="dt"></p>
-<label>Ім’я та прізвище<input name="n" required autocomplete="name"></label>
-<label>Електронна пошта<input name="e" type="email" required autocomplete="email"></label>
-<label>Спеціальність<input name="s" autocomplete="off"></label>
-<div class="row"><button class="btn" value="cancel" formnovalidate>Скасувати</button><button class="btn solid" id="go" value="ok">Зареєструватись</button></div>
-</form><p class="ok" id="done" hidden></p></dialog>
+/* ---------- сторінки ---------- */
+const aboutText=i=>`${PANELS[i][1]}. ${PANELS[i][2]}`;
+function home(){
+ const L=LECS[0],u=me(),pc=u?overall():0,tk=SPEC.map(s=>`<span>${s}</span>`).join("");
+ return `<section class="hero"><div class="ghost" aria-hidden="true">ПРОФІЛАКТИКА</div>
+ <svg class="pulse" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90H380l24-8 20 8h60l16-50 26 110 28-130 24 78h40l22-8 20 8H1440"/></svg>
+ <div class="wrap hw"><h1>${words("Виявляти ризики раніше, ніж з’являться симптоми")}</h1>
+ <p>Матеріали, лекції та колеги з восьми галузей медицини — в одному місці.</p>
+ <div class="acts"><a class="btn s" href="#/lectures">Обрати лекцію</a><a class="btn" href="#/materials">Читати матеріали</a></div></div>
+ <div class="glass g1"><b>Найближча лекція</b><small>${L.spec} · ${L.day} ${L.when}<br>${L.title}</small></div>
+ <div class="glass g2"><b>Прогрес по лекціях</b><div class="ring" id="rg" data-p="${pc}" style="--p:0%"><span>${pc}%</span></div><small>${u?`${doneN()} з ${LECS.length} лекцій переглянуто`:"увійдіть, щоб бачити прогрес"}</small></div></section>
+ <div class="tick" aria-hidden="true"><div>${tk}${tk}</div></div>
+ <section class="paper mission" id="about"><div class="wrap"><ul class="mt" role="tablist" aria-label="Про платформу">${PANELS.map((p,i)=>`<li><button role="tab" aria-selected="${!i}" data-act="mt" data-i="${i}">${p[0]}</button></li>`).join("")}</ul><div class="mp" id="mp" role="tabpanel" aria-live="polite">${aboutText(0)}</div></div></section>
+ <section class="princ"><div class="ghost g3" aria-hidden="true">ПРИНЦИПИ</div><div class="iris pi" aria-hidden="true"></div><div class="wrap">
+ <h2 class="rv">Принципи, на яких тримається платформа</h2>
+ <div class="pgrid">
+ <article class="pc rv"><div class="pvz"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35H60l8-4 6 4h18l5-24 8 50 9-60 7 34h14l6-3 5 3H200"/></svg></div><span class="mono">01</span><h3>Доказовість</h3><p>Кожен матеріал спирається на клінічні настанови та проходить рецензію експерта.</p></article>
+ <article class="pc rv"><ul class="ck" aria-hidden="true"><li>Група ризику</li><li>Скринінг</li><li>Рішення</li></ul><span class="mono">02</span><h3>Практичність</h3><p>Чек-листи й алгоритми, які можна застосувати вже на наступному прийомі.</p></article>
+ <article class="pc rv"><div class="vn" aria-hidden="true"><i></i><i></i><i></i></div><span class="mono">03</span><h3>Міждисциплінарність</h3><p>Ризики пацієнта бачать разом ендокринолог, ревматолог і геріатр.</p></article>
+ </div></div></section>
+ <section class="paper"><div class="wrap"><div class="bar"><h2 class="rv">Матеріали</h2><a class="more" href="#/materials">Усі матеріали →</a></div><div class="grid">${MATS.slice(0,4).map(matCard).join("")}</div></div></section>
+ <section class="plain"><div class="wrap"><div class="bar"><h2 class="rv">Найближчі лекції</h2><a class="more" href="#/lectures">Усі лекції →</a></div>${LECS.slice(0,3).map(lecRow).join("")}</div></section>
+ <section class="doctors"><div class="wrap"><div class="bar"><h2 class="rv">Експерти платформи</h2><a class="more" href="#/experts">Усі експерти →</a></div><div class="grid">${EXP.slice(0,4).map(e=>expCard(e,1)).join("")}</div></div></section>
+ <section class="cta2"><h2 class="rv">Профілактика починається з лікаря</h2><a class="btn s" href="#/materials/plans">Переглянути підписки</a></section>`}
 
-<script src="script.js"></script>
+function materials(tab){
+ tab=["free","paid","plans"].includes(tab)?tab:"free";
+ const T=[["free","Безкоштовні"],["paid","Платні"],["plans","Підписки"]];
+ let inner;
+ if(tab=="plans")inner=plansHTML();
+ else{
+  const l=MATS.filter(m=>m.paid==(tab=="paid")&&(S.f=="Всі"||m.spec==S.f));
+  inner=(tab=="paid"&&!hasPlan()?`<div class="note"><span>Платні матеріали відкриваються за підпискою.</span><a class="btn d" href="#/materials/plans">Дивитись підписки</a></div>`:"")+chips("f")+`<div class="grid">${l.map(matCard).join("")||"<p>У цій галузі поки порожньо.</p>"}</div>`}
+ return shell("Матеріали","Читайте безкоштовні матеріали або відкрийте платні за підпискою.",`<div class="tabs" role="tablist">${T.map(t=>`<a role="tab" href="#/materials/${t[0]}" aria-selected="${t[0]==tab}">${t[1]}</a>`).join("")}</div><div style="height:28px"></div>`+inner)}
 
-  <footer>
-    <!-- Підвал сайту, якщо він потрібен -->
-  </footer>
+function material(id){
+ const m=MATS[id];if(!m)return nf();
+ const open=!m.paid||hasPlan();
+ const head=`<p class="mono"><span class="tag">${m.spec}</span> · ${m.type} · — хв · ${badge(m)}</p>`;
+ const a=`<h3>Ключові тези</h3><ul><li>Теза 1</li><li>Теза 2</li><li>Теза 3</li></ul>`;
+ const b=`<h3>Алгоритм дій</h3><p>Тут буде основний текст матеріалу: група ризику, метод скринінгу, інтерпретація результатів і подальші дії.</p><h3>Джерела</h3><p>Список клінічних настанов і публікацій.</p>`;
+ const u=me();
+ const body=open?a+b:`${a}<div class="lockbox"><div class="bl">${b}${b}</div><div class="cta"><h3>Матеріал доступний за підпискою</h3>${u?"":`<p>Спершу увійдіть в акаунт.</p>`}<a class="btn d" href="#/materials/plans">Обрати підписку</a>${u?"":`<button class="btn" style="color:#0b1420;border-color:#0b1420" data-act="auth">Увійти</button>`}</div></div>`;
+ return shell(m.title,m.spec,`<div class="doc">${head}${body}</div>`,["#/materials/"+(m.paid?"paid":"free"),"Усі матеріали"])}
+
+function experts(){
+ return shell("Експерти платформи","Досвідчені лікарі у кожній галузі.",chips("ef")+`<div class="grid">${EXP.filter(e=>S.ef=="Всі"||e.spec==S.ef).map(e=>expCard(e)).join("")}</div>`)}
+function expert(id){
+ const e=EXP[id];if(!e)return nf();
+ const ms=MATS.filter(m=>m.spec==e.spec),ls=LECS.filter(l=>l.expert==e.id);
+ return shell(e.name,`${e.spec} · ${e.deg}`,`<div class="doc"><div class="ava l"></div><h3>Про експерта</h3><p>Тут буде біографія, освіта та напрями роботи лікаря.</p>
+ <h3>Матеріали галузі</h3><div class="grid" style="margin-top:14px">${ms.map(matCard).join("")}</div>
+ <h3>Лекції</h3>${ls.map(lecRow).join("")||"<p>Лекцій поки не заплановано.</p>"}</div>`,["#/experts","Усі експерти"])}
+
+function lectures(){return shell("Лекції","Зареєструйтесь у своєму акаунті — на пошту прийде лист із доступом до лекції.",LECS.map(lecRow).join(""))}
+const QUIZ=LECS.map(()=>[
+ {q:"Питання 1 за темою лекції",o:["Варіант А","Варіант Б","Варіант В"],a:0},
+ {q:"Питання 2 за темою лекції",o:["Варіант А","Варіант Б","Варіант В"],a:2},
+ {q:"Питання 3 за темою лекції",o:["Варіант А","Варіант Б","Варіант В"],a:1}]);
+const konspekt=l=>`<div class="doc"><h3>Ключові тези</h3><ul><li>Теза 1 за темою «${l.title}»</li><li>Теза 2</li><li>Теза 3</li></ul><h3>Запам’ятайте</h3><p>Тут буде короткий висновок лекції — те, що варто повторити перед прийомом.</p><h3>Для практики</h3><ul><li>Крок 1: кого відібрати в групу ризику</li><li>Крок 2: яке обстеження призначити</li><li>Крок 3: коли повторити</li></ul></div>`;
+function test(id,P){
+ const Q=QUIZ[id];
+ if(P.p<100)return `<div class="note"><span>Тест відкриється після перегляду всієї лекції.</span></div>`;
+ if(P.ans)return `<div class="doc"><div class="res">Результат: ${P.last}/${Q.length}${P.last==Q.length?" — відмінно!":""}</div>${Q.map((q,i)=>{const ok=P.ans[i]==q.a;return `<div class="q ${ok?"ok":"no"}"><b>${i+1}. ${q.q}</b><p class="mono">Ваша відповідь: ${q.o[P.ans[i]]}${ok?"":` · правильна: ${q.o[q.a]}`}</p></div>`}).join("")}<button class="btn d" data-act="retry" data-id="${id}">Пройти ще раз</button></div>`;
+ return `<form id="qz" class="doc" data-id="${id}">${Q.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q.q}</legend>${q.o.map((t,j)=>`<label class="op"><input type="radio" name="q${i}" value="${j}" required> ${t}</label>`).join("")}</fieldset>`).join("")}<button class="btn d" type="submit">Перевірити</button></form>`}
+function stopPlay(){clearInterval(T);T=null}
+const upd=p=>{const b=$("#pbar"),t=$("#pt");if(b)b.style.width=p+"%";if(t)t.textContent=p+"%"};
+function finish(id){toast("Лекцію переглянуто — тест відкрито");W.tab="t";render(true)}
+
+function lecture(id){
+ const l=LECS[id];if(!l)return nf();
+ const u=me(),r=reg1(id),P=prog(id),ok=r&&r.confirmed;
+ let act;
+ if(!u)act=`<p>Щоб дивитись лекцію, потрібен акаунт: ми прив’яжемо реєстрацію до вашої пошти.</p><button class="btn d" data-act="auth">Увійти або створити акаунт</button>`;
+ else if(!r)act=`<p>Акаунт: ${esc(u.email)}. Після реєстрації ми надішлемо лист із посиланням на лекцію.</p><button class="btn d" data-act="reg" data-id="${id}">Зареєструватись на лекцію</button>`;
+ else if(!ok)act=`<div class="mailbox"><div class="env" aria-hidden="true">✉</div><div><h3>Підтвердьте пошту</h3><p>Для перегляду потрібна пошта ${esc(u.email)}: лист із посиланням на лекцію. Поки без бекенду це лише вигляд — крок можна пропустити.</p><div class="acts"><button class="btn d" data-act="inbox">Відкрити пошту (демо)</button><button class="btn" style="color:#0a0f18;border-color:#0a0f18" data-act="skip" data-id="${id}">Пропустити</button></div></div></div>`;
+ else act=`<h3>Ваш прогрес</h3><div class="pb lg"><i style="width:${P.p}%"></i></div><p class="mono">${P.p>=100?"Лекцію переглянуто":P.p+"% переглянуто"}${P.t!=null?` · найкращий результат тесту ${P.t}/3`:""}</p><a class="btn d" href="#/watch/${id}/${r.token}">${P.p>=100?"Переглянути знову":P.p?"Продовжити перегляд":"Дивитись лекцію"}</a>`;
+ return shell(l.title,`${l.spec} · ${l.day} ${l.when}`,`<div class="doc"><div class="pv" style="margin-bottom:30px"><div class="scr">${ok?`<span class="mono">Лекція відкрита</span>`:`<span style="font-size:34px">🔒</span><span class="mono">Відео відкриється після підтвердження пошти</span>`}</div></div>${act}
+ <h3>Лектор</h3><p><a href="#/expert/${l.expert}">${EXP[l.expert].name}</a> · ${EXP[l.expert].spec}</p><h3>Програма</h3><p>Тут буде опис і план лекції.</p></div>`,["#/lectures","Усі лекції"])}
+
+function watch(id,tok){
+ const l=LECS[id];if(!l)return nf();
+ const u=me(),r=reg1(id);
+ if(!r||r.token!==tok)return shell("Доступ закрито","Посилання недійсне або належить іншому акаунту.",`<div class="doc"><p>Увійдіть в акаунт, на який зареєстровано лекцію, і відкрийте посилання з листа.</p><a class="btn d" href="#/lecture/${id}">До лекції</a></div>`);
+ if(!r.confirmed){const x=regs();x[u.email][id].confirmed=true;db.set("pv_r",x)}
+ const P=prog(id);
+ const tb=(v,t)=>`<button role="tab" data-act="wtab" data-v="${v}" aria-selected="${W.tab==v}">${t}</button>`;
+ return shell(l.title,`${l.spec} · ${EXP[l.expert].name}`,`<div class="pv" style="margin-bottom:34px"><div class="scr"><span class="mono">Тут буде відеоплеєр лекції · демо-відтворення</span></div><div class="ctl"><button class="play sm" data-act="play" data-id="${id}" aria-label="Відтворити або пауза">▶</button><div class="pb"><i id="pbar" style="width:${P.p}%"></i></div><span id="pt" class="mono">${P.p}%</span></div></div>
+ <div class="tabs" role="tablist">${tb("k","Конспект")}${tb("t","Тест"+(P.t!=null?` · ${P.t}/3`:""))}</div><div style="height:26px"></div>${W.tab=="k"?konspekt(l):test(id,P)}`,["#/lecture/"+id,"Про лекцію"])}
+const nf=()=>shell("Сторінку не знайдено","Перевірте адресу або поверніться на головну.",`<a class="btn d" href="#/">На головну</a>`);
+
+/* ---------- роутер ---------- */
+const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12}):null;
+function render(keep){
+ stopPlay();
+ const [p,a,b]=cur.split("/");
+ const R={"":home,materials:()=>materials(a),material:()=>material(+a),experts,expert:()=>expert(+a),lectures,lecture:()=>lecture(+a),watch:()=>watch(+a,b)};
+ $("#app").innerHTML=(R[p]||nf)();
+ $$(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
+ const rg=$("#rg");if(rg)setTimeout(()=>rg.style.setProperty("--p",rg.dataset.p+"%"),350);
+ $$("#hd nav a").forEach(x=>x.classList.toggle("on",("#/"+cur).startsWith(x.getAttribute("href"))&&x.getAttribute("href")!="#/"));
+ if(!keep)window.scrollTo(0,0)}
+function renderHeader(){
+ const u=me(),n=u?mails(u.email).length:0;
+ $("#hs").innerHTML=u?`<button class="ib" data-act="inbox" aria-label="Пошта">✉${n?`<b>${n}</b>`:""}</button><button class="btn" data-act="acct">${esc(u.name.split(" ")[0])}</button>`:`<button class="btn s" data-act="auth">Увійти</button>`}
+
+/* ---------- події ---------- */
+function setPn(p){$$(".pn").forEach(x=>{x.classList.toggle("on",x==p);x.setAttribute("aria-expanded",x==p)})}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-act]");if(!a)return;
+ const d=a.dataset;
+ switch(d.act){
+  case "x":$("#dlg").close();break;
+  case "auth":openAuth();break;
+  case "mode":openAuth(d.m);break;
+  case "inbox":openInbox();break;
+  case "acct":openAcct();break;
+  case "out":db.set("pv_s",null);$("#dlg").close();renderHeader();render(true);toast("Ви вийшли з акаунта");break;
+  case "skip":{const x=regs(),u=me();x[u.email][+d.id].confirmed=true;db.set("pv_r",x);render(true);toast("Пошту пропущено — лекцію відкрито");break}
+  case "play":{const id=+d.id,st=prog(id).p;
+   if(T){stopPlay();a.textContent="▶";break}
+   POS=st>=100?0:st;a.textContent="❚❚";
+   T=setInterval(()=>{POS=Math.min(100,POS+1);setProg(id,{p:Math.max(prog(id).p,POS)});upd(POS);if(POS>=100){stopPlay();a.textContent="▶";if(st<100)finish(id)}},260);break}
+  case "wtab":W.tab=d.v;render(true);break;
+  case "retry":setProg(+d.id,{ans:null});render(true);break;
+  case "mt":$$(".mt button").forEach(x=>x.setAttribute("aria-selected",x==a));{const m=$("#mp");m.innerHTML=aboutText(+d.i);m.classList.remove("fx");void m.offsetWidth;m.classList.add("fx")}break;
+  case "chip":S[d.k]=d.v;render(true);break;
+  case "reg":registerLecture(LECS[+d.id]);break;
+  case "plan":{
+   const u=me();if(!u)return openAuth();
+   if(u.plan==d.id){setPlan(null);toast("Підписку скасовано")}else{setPlan(d.id);toast("Підписку активовано (демо)")}
+   render(true);break}
+ }});
+document.addEventListener("mouseover",e=>{const p=e.target.closest(".pn");if(p&&!p.classList.contains("on")&&matchMedia("(hover:hover) and (min-width:901px)").matches)setPn(p)});
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.classList.contains("pn")){e.preventDefault();setPn(e.target)}});
+$("#dlg").addEventListener("click",e=>{if(e.target.id=="dlg")e.target.close()});
+document.addEventListener("submit",async e=>{
+ const f=e.target;
+ if(f.id=="qz"){e.preventDefault();const id=+f.dataset.id,fd=new FormData(f),ans=QUIZ[id].map((_,i)=>+fd.get("q"+i)),sc=ans.filter((x,i)=>x==QUIZ[id][i].a).length;
+  setProg(id,{ans,last:sc,t:Math.max(sc,prog(id).t==null?0:prog(id).t)});render(true);toast("Результат: "+sc+"/"+ans.length);return}
+ if(f.id!="af")return;e.preventDefault();
+ const d=Object.fromEntries(new FormData(f));
+ try{
+  if(f.dataset.m=="up")await signUp(d.name,d.email,d.pass);else await signIn(d.email,d.pass);
+  $("#dlg").close();renderHeader();render(true);toast("Вітаємо, "+me().name.split(" ")[0])
+ }catch(x){$("#er").textContent=x.message}});
+document.addEventListener("click",e=>{
+ const l=e.target.closest('a[href^="#/"]');if(!l)return;
+ e.preventDefault();cur=l.getAttribute("href").slice(2);render()});
+const sp=$("#sp");
+function onS(){const h=document.documentElement,m=h.scrollHeight-innerHeight;if(sp)sp.style.transform="scaleX("+(m>0?scrollY/m:0)+")";const g=$(".ghost");if(g)g.style.translate="0 "+(scrollY*.22)+"px"}
+addEventListener("scroll",onS,{passive:true});
+document.addEventListener("mousemove",e=>{
+ const hr=e.target.closest(".hero,.pc");if(hr){const b=hr.getBoundingClientRect();hr.style.setProperty("--mx",(e.clientX-b.left)+"px");hr.style.setProperty("--my",(e.clientY-b.top)+"px")}
+ const c=e.target.closest(".card,.plan,.pc");
+ if(c&&matchMedia("(hover:hover)").matches){const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform="perspective(900px) rotateX("+(-y*6).toFixed(2)+"deg) rotateY("+(x*8).toFixed(2)+"deg) translateY(-5px)"}});
+document.addEventListener("mouseout",e=>{const c=e.target.closest(".card,.plan,.pc");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
+renderHeader();render();
+</script>
 </body>
 </html>
